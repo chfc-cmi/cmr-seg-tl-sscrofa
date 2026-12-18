@@ -1,9 +1,7 @@
 #!/bin/bash
 
 # Makes predictions for all images and saves them to con and png.
-# Run from root of dataset.
-
-conda activate cmr-seg-pig
+# Run from root of dataset with: uv run bash code/make_predictions.sh
 
 # predictions to con
 for i in inputs/cmr-cine-sscrofa/data/raw/masks/obs0_rep0/*
