@@ -1,0 +1,91 @@
+cff-version: 1.2.0
+message: If you use the code, model or data, please cite the paper (see preferred-citation).
+title: Cardiac MR segmentation of Sus scrofa with transfer learning
+type: software
+authors:
+  - family-names: Lohr
+    given-names: David
+    orcid: https://orcid.org/0000-0002-6509-3776
+  - family-names: Kollmann
+    given-names: Alena
+  - family-names: Ankenbrand
+    given-names: Markus J.
+    orcid: https://orcid.org/0000-0002-6620-807X
+version: 1.0.0
+date-released: 2026-12-18
+repository-code: https://github.com/chfc-cmi/cmr-seg-tl-sscrofa
+license: MIT
+keywords:
+  - Deep Learning
+  - Cardiac Magnetic Resonance
+  - Transfer Learning
+  - Segmentation
+  - Ultrahigh-field MRI
+  - Sus scrofa
+references:
+  - type: data
+    title: Cardiac Cine MRI images and labels of Sus scrofa at 7T
+    authors:
+      - family-names: Lohr
+        given-names: David
+      - family-names: Kollmann
+        given-names: Alena
+      - family-names: Ankenbrand
+        given-names: Markus
+      - family-names: Bille
+        given-names: Maya
+      - family-names: Terekhov
+        given-names: Maxim
+      - family-names: Elabyad
+        given-names: Ibrahim
+      - family-names: Hock
+        given-names: Michael
+      - family-names: Baltes
+        given-names: Steffen
+      - family-names: Schnitter
+        given-names: Florian
+      - family-names: Hofmann
+        given-names: Ulrich
+      - family-names: Schreiber
+        given-names: Laura
+    doi: 10.5281/zenodo.7684034
+    license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Cardiac function in a large animal model of myocardial infarction at 7 T: deep learning based automatic segmentation increases reproducibility"
+  authors:
+    - family-names: Kollmann
+      given-names: Alena
+    - family-names: Lohr
+      given-names: David
+      orcid: https://orcid.org/0000-0002-6509-3776
+    - family-names: Ankenbrand
+      given-names: Markus J.
+      orcid: https://orcid.org/0000-0002-6620-807X
+    - family-names: Bille
+      given-names: Maya
+    - family-names: Terekhov
+      given-names: Maxim
+    - family-names: Hock
+      given-names: Michael
+    - family-names: Elabyad
+      given-names: Ibrahim
+    - family-names: Baltes
+      given-names: Steffen
+    - family-names: Reiter
+      given-names: Theresa
+      orcid: https://orcid.org/0000-0001-8324-1560
+    - family-names: Schnitter
+      given-names: Florian
+    - family-names: Bauer
+      given-names: Wolfgang R.
+    - family-names: Hofmann
+      given-names: Ulrich
+    - family-names: Schreiber
+      given-names: Laura M.
+      orcid: https://orcid.org/0000-0002-8827-1838
+  journal: Scientific Reports
+  volume: 14
+  start: 11009
+  year: 2024
+  doi: 10.1038/s41598-024-61417-4
