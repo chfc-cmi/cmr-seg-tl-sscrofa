@@ -1,0 +1,30 @@
+[project]
+name = "cmr-seg-tl-sscrofa"
+version = "1.0.0"
+description = "Segmentation of 7T cardiac cine MRI of Sus scrofa with transfer learning"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    # newer versions of torch, fastai and fastcore may fail to load the exported models
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "fastai==2.7.18",
+    "fastcore<1.8",
+    "numpy<2",
+    "pandas<3",
+    # preds2png.py saves masks as 32-bit png, which fails with pillow 13
+    "pillow<13",
+    # the prediction scripts use pydicom.read_file, removed in pydicom 3
+    "pydicom<3",
+    "scikit-image",
+    "imageio",
+    "glob2",
+    "tqdm",
+    "matplotlib",
+    "matplotlib-venn",
+    "jupyter",
+]
+
+[tool.uv]
+# only scripts and notebooks, nothing to build or install
+package = false
