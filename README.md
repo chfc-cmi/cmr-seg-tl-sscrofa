@@ -49,13 +49,15 @@ To re-train the model on your own images, follow the [re-training guide](https:/
 
 ### Performance
 
-Mean Dice scores as reported in the publication:
+Mean Dice scores for the 288 images of the test set:
 
 | comparison | left ventricle | myocardium |
 |------------|---------------:|-----------:|
-| model vs. observer 1 | 0.88 | 0.84 |
+| model vs. observer 1 | 0.87 | 0.83 |
 | observer 1 vs. observer 2 | 0.86 | 0.82 |
 | observer 1 vs. observer 1 (repeated) | 0.93 | 0.90 |
+
+The publication reports slightly higher values for the model (0.88 and 0.84). They include 350 additional labelled images of other cardiac phases from two test scans (336 from `A15`, 14 from `A25`), which are not part of the public dataset. Images without a label in both segmentations count as a Dice score of 1.
 
 ## Repository content
 
@@ -78,16 +80,16 @@ This is a [DataLad](https://www.datalad.org/) dataset. Text files such as code, 
 
 | files | available from |
 |-------|----------------|
-| images and manual labels | [Zenodo](https://doi.org/10.5281/zenodo.7684034) |
+| images and manual labels | [Zenodo](https://doi.org/10.5281/zenodo.7684033) |
 | pre-trained human model | `datalad get` (downloads from GitHub) |
 | final model | `datalad get` or [GitHub release](https://github.com/chfc-cmi/cmr-seg-tl-sscrofa/releases) |
 | other models, checkpoints, predicted masks | not publicly hosted, can be regenerated with the code |
 
 ## Get the data
 
-The dataset contains end-systolic and end-diastolic images from 40 scans of 11 pigs (1060 images), as DICOM and PNG, with manual labels. It is described in its [own repository](https://github.com/chfc-cmi/cmr-cine-sscrofa) and archived at Zenodo under CC BY 4.0: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7684034.svg)](https://doi.org/10.5281/zenodo.7684034)
+The dataset contains end-systolic and end-diastolic images from 40 scans of 11 pigs (1060 images), as DICOM and PNG, with manual labels. It is described in its [own repository](https://github.com/chfc-cmi/cmr-cine-sscrofa) and archived at Zenodo under CC BY 4.0: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7684033.svg)](https://doi.org/10.5281/zenodo.7684033) (always leads to the latest version)
 
-**Only the images and labels:** download and unpack [cmr-cine-sscrofa.zip](https://zenodo.org/records/7684034/files/cmr-cine-sscrofa.zip) (1.8 GB). The files are in `data/`.
+**Only the images and labels:** download `cmr-cine-sscrofa.zip` (1.8 GB) from [Zenodo](https://doi.org/10.5281/zenodo.7684033) and unpack it. The files are in `data/`.
 
 **In place, to run the code in this repository:** you need [git-annex and DataLad](https://handbook.datalad.org/en/latest/intro/installation.html).
 
@@ -96,15 +98,8 @@ The dataset contains end-systolic and end-diastolic images from 40 scans of 11 p
 git clone --recurse-submodules https://github.com/chfc-cmi/cmr-seg-tl-sscrofa
 cd cmr-seg-tl-sscrofa
 
-# download the file content from Zenodo
-wget -P /tmp https://zenodo.org/records/7684034/files/cmr-cine-sscrofa.zip
-unzip -q /tmp/cmr-cine-sscrofa.zip -d /tmp
-
-# link it to the data repository and retrieve all files
-cd inputs/cmr-cine-sscrofa
-datalad siblings add -s zenodo --url /tmp/cmr-cine-sscrofa
-datalad get data
-cd ../..
+# get the images and labels (downloads the archive from Zenodo, 1.8 GB)
+datalad get inputs/cmr-cine-sscrofa/data
 
 # get the pre-trained human model (only needed for training)
 datalad get inputs/models/kaggle-ukbb-base-fastai2.pkl
@@ -113,7 +108,14 @@ datalad get inputs/models/kaggle-ukbb-base-fastai2.pkl
 datalad get model/dice_70_50-final.pkl
 ```
 
-Afterwards, the files in `/tmp` can be deleted.
+The first `datalad get` for the images and labels always downloads the whole archive, even for a single file. The archive is kept in the data repository. To free the space (~1.8 GB) after getting the files, run:
+
+```bash
+cd inputs/cmr-cine-sscrofa
+git annex drop --key MD5E-s1830162454--ff56299e93b1dc0fd174d8d06ae22161.zip
+datalad clean
+cd ../..
+```
 
 ## Reproduce the analysis
 
@@ -212,4 +214,4 @@ Please open an [issue](https://github.com/chfc-cmi/cmr-seg-tl-sscrofa/issues) if
 
 ## License
 
-The content of this repository is available under the [MIT License](LICENSE). The images and manual labels are a separate dataset, available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) at [Zenodo](https://doi.org/10.5281/zenodo.7684034).
+The content of this repository is available under the [MIT License](LICENSE). The images and manual labels are a separate dataset, available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) at [Zenodo](https://doi.org/10.5281/zenodo.7684033).
